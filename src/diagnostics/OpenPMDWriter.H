@@ -211,9 +211,15 @@ public:
      */
     void CopyPlasmas (MultiPlasma& plasmas, const amrex::Vector< std::string > plasmanames);
 
+    /** \brief Flushes the plasma particle data into the openPMD series
+     */
+    void FlushPlasmaData ();
+
     /** \brief Resets and flushes the openPMD series of all levels
      */
     void flush ();
+
+
 
     /** Prefix/path for the output files */
     std::string m_file_prefix;

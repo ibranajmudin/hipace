@@ -1362,6 +1362,7 @@ Hipace::DoPlasmaDiagnostics (const int step, const int islice, const amrex::Real
     m_openpmd_writer.CopyPlasmas(m_multi_plasma, getDiagPlasmaNames());
     m_openpmd_writer.WritePlasmaDiagnostics(m_multi_plasma, m_physical_time, step,
         getDiagPlasmaNames(), m_3D_geom, islice);
+    m_openpmd_writer.FlushPlasmaData();
 #else
     amrex::ignore_unused(step, time, is_last_step);
 #endif

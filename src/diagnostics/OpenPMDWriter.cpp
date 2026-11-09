@@ -640,6 +640,17 @@ OpenPMDWriter::SetupRealProperties (openPMD::ParticleSpecies& currSpecies,
     } // end for NumSoARealAttributes
 }
 
+void OpenPMDWriter::FlushPlasmaData()
+{
+    amrex::Gpu::streamSynchronize();
+    
+    HIPACE_PROFILE("OpenPMDWriter::FlushPlasmaData()");
+
+    if (m_outputSeries) {
+        m_outputSeries->flush();
+    }
+}
+
 void OpenPMDWriter::flush ()
 {
     amrex::Gpu::streamSynchronize();
